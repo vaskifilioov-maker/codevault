@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="APEP5ZVZlgnlziEsTmHnJTrwQ9Qd9qcydijCV80vj9w" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeVault — Verified Promo Codes, Tech Reviews & AI Deals</title>
+  <meta name="description" content="Honest tech reviews, verified promo codes, software & AI tool discounts, hosting deals, and global shopping savings." />
+  <link rel="canonical" href="https://vaskifilioov-maker.github.io/codevault/" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    .hero-grad { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #064e3b 100%); }
+    .no-sb::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div onclick="showTab('deals')" class="flex items-center gap-2 cursor-pointer shrink-0">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-black">%</div>
+        <span class="font-extrabold text-lg text-slate-900">Code<span class="text-indigo-600">Vault</span></span>
+      </div>
+      <div class="flex items-center gap-1 overflow-x-auto no-sb">
+        <button id="nav-deals" onclick="showTab('deals')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">🔥 Deals</button>
+        <button id="nav-guides" onclick="showTab('guides')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">📝 Reviews</button>
+        <button id="nav-calc" onclick="showTab('calc')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">🧮 Calc</button>
+        <button id="nav-legal" onclick="showTab('legal')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">🛡️ About</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-grad text-white py-8 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <span class="inline-block bg-emerald-500/20 text-emerald-200 text-xs font-bold px-3 py-1 rounded-full mb-2">✓ Updated Daily • Worldwide Deals & Reviews</span>
+      <h1 class="text-2xl sm:text-4xl font-black mb-2">Verified Promo Codes & Tech Reviews</h1>
+      <p class="text-slate-300 text-xs sm:text-sm mb-4">Tested discounts and honest guides for AI tools, web hosting, VPNs, courses, and global shopping.</p>
+      <input id="search-input" type="text" oninput="renderDeals()" placeholder="🔍 Search brand (Hostinger, NordVPN, Amazon, AI)..." class="w-full max-w-lg px-4 py-3 rounded-xl text-slate-900 bg-white text-sm font-medium focus:outline-none shadow">
+    </div>
+  </section>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 flex-1 w-full">
+    <div id="tab-deals" class="space-y-5">
+      <div class="flex items-center gap-2 overflow-x-auto no-sb pb-1">
+        <button onclick="setCat('all')" id="cat-all" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold">All Deals</button>
+        <button onclick="setCat('tech')" id="cat-tech" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold">💻 Hosting & VPN</button>
+        <button onclick="setCat('ai')" id="cat-ai" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold">🤖 AI & Software</button>
+        <button onclick="setCat('shop')" id="cat-shop" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold">🛍️ Shopping</button>
+        <button onclick="setCat('learn')" id="cat-learn" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold">🎓 Courses & Health</button>
+      </div>
+      <div id="deals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <p id="empty-state" class="hidden text-center py-8 text-slate-500 font-semibold text-sm">No deals matched your search.</p>
+      <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-xs sm:text-sm font-semibold text-indigo-900">💡 Not sure which tool to pick? Read our 2026 hands-on reviews before buying.</p>
+        <button onclick="showTab('guides')" class="px-4 py-2 bg-indigo-600 text-white text-xs font-bold rounded-xl">Read Reviews →</button>
+      </div>
+    </div>
+
+    <div id="tab-guides" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-1">📝 2026 Software Reviews & Saving Guides</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mb-5">Independent breakdowns to help you pick the right tool and avoid overpaying.</p>
+        <div id="guides-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </div>
+
+    <div id="tab-calc" class="hidden max-w-xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+      <h2 class="text-xl font-extrabold">🧮 Double Discount Calculator</h2>
+      <div class="grid grid-cols-3 gap-3">
+        <div><label class="block text-xs font-semibold mb-1">Price ($)</label><input id="calc-price" type="number" value="120" oninput="calcDiscount()" class="w-full p-2.5 bg-slate-50 border rounded-xl text-sm font-bold"></div>
+        <div><label class="block text-xs font-semibold mb-1">Sale (%)</label><input id="calc-disc1" type="number" value="25" oninput="calcDiscount()" class="w-full p-2.5 bg-slate-50 border rounded-xl text-sm font-bold"></div>
+        <div><label class="block text-xs font-semibold mb-1">Code (%)</label><input id="calc-disc2" type="number" value="15" oninput="calcDiscount()" class="w-full p-2.5 bg-slate-50 border rounded-xl text-sm font-bold"></div>
+      </div>
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="bg-indigo-50 p-3 rounded-xl"><p class="text-xs text-indigo-700 font-semibold">Final</p><p id="res-final" class="text-xl font-black text-indigo-900">$76.50</p></div>
+        <div class="bg-emerald-50 p-3 rounded-xl"><p class="text-xs text-emerald-700 font-semibold">Saved</p><p id="res-saved" class="text-xl font-black text-emerald-700">$43.50</p></div>
+        <div class="bg-slate-100 p-3 rounded-xl"><p class="text-xs text-slate-600 font-semibold">Total Off</p><p id="res-eff" class="text-xl font-black text-slate-900">36.3%</p></div>
+      </div>
+    </div>
+
+    <div id="tab-legal" class="hidden bg-white rounded-2xl border border-slate-200 p-6 space-y-4 text-sm text-slate-600">
+      <div><h2 class="text-lg font-bold text-slate-900">🛡️ About CodeVault</h2><p>CodeVault is an independent digital resource publishing software reviews, saving tutorials, and verified promo codes for global shoppers and creators.</p></div>
+      <div><h3 class="font-bold text-slate-900">🤝 Affiliate Disclosure</h3><p>Reader-supported: when you purchase through links on our site, we may earn an affiliate commission at no extra cost to you. This does not influence our reviews.</p></div>
+      <div><h3 class="font-bold text-slate-900">🔒 Privacy Policy & Terms</h3><p>No personal data is stored. Calculators run locally in your browser. Third-party ad networks (such as Google AdSense) and merchant partners may use cookies to track referrals.</p></div>
+      <div><h3 class="font-bold text-slate-900">✉️ Contact</h3><p>Editorial & partnerships: <strong>partners@codevaultdeals.com</strong></p></div>
+    </div>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 py-5 px-4 text-center text-xs">
+    © 2026 CodeVault • <button onclick="showTab('guides')" class="underline hover:text-white">Reviews</button> • <button onclick="showTab('legal')" class="underline hover:text-white">Affiliate Disclosure & Privacy</button>
+  </footer>
+
+  <script>
+    const DEALS = [
+      { id: 1, brand: "Hostinger", cat: "tech", badge: "Up to 75% OFF", color: "bg-violet-600", title: "Web Hosting + Free Domain + 10% Off", desc: "Fast hosting for websites & WordPress with free SSL.", code: "SAVEEXTRA10", url: "https://www.hostinger.com/" },
+      { id: 2, brand: "NordVPN", cat: "tech", badge: "Up to 70% OFF", color: "bg-sky-600", title: "2-Year Privacy Plan + Bonus Months", desc: "Fast encrypted VPN for streaming and safe Wi-Fi on 10 devices.", code: "NONE", url: "https://nordvpn.com/" },
+      { id: 3, brand: "Namecheap", cat: "tech", badge: "Up to 50% OFF", color: "bg-orange-600", title: "First-Year .COM Domain & SSL Deals", desc: "Register your brand domain with free privacy protection.", code: "NEWCOM598", url: "https://www.namecheap.com/" },
+      { id: 4, brand: "Canva Pro", cat: "ai", badge: "30-Day Free Trial", color: "bg-cyan-600", title: "Free Access to AI Design Studio", desc: "Create TikTok graphics, YouTube thumbnails, and logos.", code: "NONE", url: "https://www.canva.com/" },
+      { id: 5, brand: "ElevenLabs", cat: "ai", badge: "80% OFF 1st Mo", color: "bg-slate-800", title: "Starter AI Voice Generator Deal", desc: "Realistic AI voiceovers for YouTube Shorts and TikTok.", code: "NONE", url: "https://elevenlabs.io/" },
+      { id: 6, brand: "Shopify", cat: "ai", badge: "$1/mo Trial", color: "bg-emerald-600", title: "Launch Your Store for $1/Month", desc: "Sell worldwide with a free trial + 3 months for $1/month.", code: "NONE", url: "https://www.shopify.com/" },
+      { id: 7, brand: "Amazon Deals", cat: "shop", badge: "Up to 60% OFF", color: "bg-amber-600", title: "Today's Lightning Tech & Home Deals", desc: "Daily price drops on electronics, gadgets, and essentials.", code: "NONE", url: "https://www.amazon.com/deals" },
+      { id: 8, brand: "Temu Global", cat: "shop", badge: "Up to 90% OFF", color: "bg-orange-500", title: "New User Bundle & Flash Coupons", desc: "Exclusive bundle coupons on trending gadgets & accessories.", code: "NONE", url: "https://www.temu.com/" },
+      { id: 9, brand: "iHerb", cat: "learn", badge: "20% OFF 1st Order", color: "bg-lime-600", title: "Vitamins & Supplements Discount", desc: "Save on protein, vitamins, and wellness shipped globally.", code: "VALUE20", url: "https://www.iherb.com/" },
+      { id: 10, brand: "Coursera Plus", cat: "learn", badge: "7-Day Free Trial", color: "bg-blue-600", title: "Unlimited Google & Meta Certificates", desc: "Access 7,000+ courses in AI, Marketing, and Data.", code: "NONE", url: "https://www.coursera.org/" }
+    ];
+
+    const GUIDES = [
+      { tag: "Hosting Review", title: "Hostinger 2026 Review: Best Budget Web Hosting?", body: "If you are launching your first blog or business site, Hostinger delivers LiteSpeed performance, free SSL, and a free 1st-year domain at under $3/mo on long-term plans. Tip: choose the 48-month cycle and apply a partner code at checkout for maximum savings." },
+      { tag: "Security & VPN", title: "NordVPN vs Free VPNs: Why Paid Privacy Wins", body: "Free VPNs often limit speed or log user data. NordVPN offers audited no-logs privacy, Meshnet, and fast streaming servers across 100+ countries. Opting for a 2-year plan cuts the monthly cost by up to 70% compared to monthly billing." },
+      { tag: "AI Creator Stack", title: "Top 3 AI Tools That Save Creators 10 Hours a Week", body: "Combining Canva Pro for instant thumbnails and social templates with ElevenLabs for natural AI voiceovers lets solo creators publish daily Shorts and Reels without a studio. Use free trials first to test your workflow before upgrading." },
+      { tag: "Smart Shopping", title: "How Stacking Sales + Promo Codes Saves Over 35%", body: "Never stop at a single discount. During seasonal sales on global stores, combine existing 20%–30% markdowns with a verified checkout code. Use our built-in Double Discount Calculator to verify the real percentage saved." },
+      { tag: "Learning & Wellness", title: "Coursera Plus & iHerb: Best First-Order Perks", body: "Platforms like Coursera Plus let you try 7,000+ career certificates free for 7 days, while iHerb offers 20% off first orders on trusted vitamins and protein brands. Always start with trial periods or welcome codes." }
+    ];
+
+    let activeCat = 'all';
+
+    function showTab(tab) {
+      ['deals', 'guides', 'calc', 'legal'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('nav-' + t).className = t === tab
+          ? 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white'
+          : 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setCat(cat) {
+      activeCat = cat;
+      ['all', 'tech', 'ai', 'shop', 'learn'].forEach(c => {
+        document.getElementById('cat-' + c).className = c === cat
+          ? 'shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white'
+          : 'shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600';
+      });
+      renderDeals();
+    }
+
+    function copyCode(id, code) {
+      navigator.clipboard.writeText(code).then(() => {
+        const el = document.getElementById('copy-msg-' + id);
+        el.textContent = '✓ Copied!';
+        setTimeout(() => { el.textContent = 'Copy'; }, 1500);
+      });
+    }
+
+    function renderDeals() {
+      const q = (document.getElementById('search-input').value || '').toLowerCase().trim();
+      const list = DEALS.filter(d => (activeCat === 'all' || d.cat === activeCat) && (!q || d.brand.toLowerCase().includes(q) || d.title.toLowerCase().includes(q)));
+      const grid = document.getElementById('deals-grid');
+      const empty = document.getElementById('empty-state');
+      if (!list.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(d => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl ${d.color} text-white flex items-center justify-center font-black">${d.brand[0]}</div>
+                <div><h3 class="font-extrabold text-slate-900 text-sm">${d.brand}</h3><span class="text-[11px] font-semibold text-emerald-600">✓ Verified</span></div>
+              </div>
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">${d.badge}</span>
+            </div>
+            <h4 class="font-bold text-slate-800 text-sm mb-1">${d.title}</h4>
+            <p class="text-xs text-slate-500 mb-4">${d.desc}</p>
+          </div>
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            ${d.code !== 'NONE'
+              ? `<div onclick="copyCode(${d.id},'${d.code}')" class="cursor-pointer flex justify-between bg-slate-50 border border-dashed border-indigo-300 rounded-xl px-3 py-2"><span class="font-mono font-bold text-xs">${d.code}</span><span id="copy-msg-${d.id}" class="text-xs font-bold text-indigo-600">Copy</span></div>`
+              : `<div class="text-center bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-500 font-semibold">⚡ Auto-Applied via Link</div>`}
+            <a href="${d.url}" target="_blank" rel="nofollow sponsored noopener" class="block w-full text-center py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl">Claim Deal →</a>
+          </div>
+        </div>`).join('');
+    }
+
+    function renderGuides() {
+      document.getElementById('guides-grid').innerHTML = GUIDES.map(g => `
+        <article class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+          <span class="inline-block text-[11px] font-bold text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-full mb-2">${g.tag}</span>
+          <h3 class="font-bold text-slate-900 text-base mb-2">${g.title}</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${g.body}</p>
+        </article>`).join('');
+    }
+
+    function calcDiscount() {
+      const p = parseFloat(document.getElementById('calc-price').value) || 0;
+      const d1 = Math.min(100, Math.max(0, parseFloat(document.getElementById('calc-disc1').value) || 0));
+      const d2 = Math.min(100, Math.max(0, parseFloat(document.getElementById('calc-disc2').value) || 0));
+      const f = p * (1 - d1 / 100) * (1 - d2 / 100);
+      document.getElementById('res-final').textContent = '$' + f.toFixed(2);
+      document.getElementById('res-saved').textContent = '$' + (p - f).toFixed(2);
+      document.getElementById('res-eff').textContent = (p > 0 ? ((p - f) / p * 100) : 0).toFixed(1) + '%';
+    }
+
+    showTab('deals');
+    setCat('all');
+    renderGuides();
+    calcDiscount();
+  </script>
+</body>
+</html>
